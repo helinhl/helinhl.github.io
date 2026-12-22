@@ -1,7 +1,6 @@
 import { highlightSearchTerm } from "./highlight-search-term.js";
 
 document.addEventListener("DOMContentLoaded", function () {
-  
   // 新增：解析 hash 中的搜索关键词（仅处理 #search=xxx 格式）
   const getSearchTermFromHash = () => {
     const hash = decodeURIComponent(window.location.hash.substring(1)); // 去除 #

@@ -1,11 +1,11 @@
-type_colors:  # 新增：类型与颜色的映射
-  article: '#2196F3'       # 期刊
-  inproceedings: '#85207B' # 会议
-  book: '#4CAF50'          # 书籍
-  patent: '#EA580C'        # 专利
-  thesis: '#F44336'        # 学位论文
-  poster: '#991B1B'        # poster
-  default: '#757575'       # 其他
+type_colors: # 新增：类型与颜色的映射
+  article: "#2196F3" # 期刊
+  inproceedings: "#85207B" # 会议
+  book: "#4CAF50" # 书籍
+  patent: "#EA580C" # 专利
+  thesis: "#F44336" # 学位论文
+  poster: "#991B1B" # poster
+  default: "#757575" # 其他
 
 "TPDS":
   url: https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=71

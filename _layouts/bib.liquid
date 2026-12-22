@@ -5,7 +5,7 @@
     <div class="col col-sm-2 abbr">
       {%- if entry.abbr -%}
         {%- if entry.is_poster -%}
-          {% assign type_color = site.data.venues.type_colors['poster'] %}
+          {% assign type_color = site.data.venues.type_colors.poster %}
         {% else %}
           {% assign type_color = site.data.venues.type_colors[entry.type] | default: site.data.venues.type_colors.default %}
         {% endif %}
@@ -53,7 +53,7 @@
     <!-- Title -->
     <div class="title">{{ entry.title }}</div>
     {%- if entry.chinesetitle -%}
-      <b>{{entry.chinesetitle}}</b>
+      <b>{{ entry.chinesetitle }}</b>
     {%- endif -%}
     <!-- Author -->
     <div class="author">
@@ -86,16 +86,20 @@
 
         {%- if forloop.length > 1 -%}
           {% if forloop.first == false -%}
-            {%- if forloop.length > 2 %}, {% elsif forloop.length == 2 %},  {% endif %}
+            {%- if forloop.length > 2 %}, {% elsif forloop.length == 2 %}, {% endif %}
           {%- endif %}
           {% comment %} {%- if forloop.last and author_array_limit == author_array_size %}and {% endif -%} {% endcomment %}
         {% endif %}
         {%- if author_is_self -%}
-          <em><b>
-            {{- author.first }}
-            {{ author_last_html -}}
-            {%- if entry.corr -%}<sup>#</sup>{%- endif -%}
-          </b></em>
+          <em
+            ><b>
+              {{- author.first }}
+              {{ author_last_html -}}
+              {%- if entry.corr -%}
+                <sup>#</sup>
+              {%- endif -%}
+            </b></em
+          >
         {%- else -%}
           {%- if coauthor_url -%}
             <a href="{{ coauthor_url }}">
@@ -163,10 +167,12 @@
     {% elsif proceedings contains entry.type %}
       {% capture entrytype %}<em>In {{ entry.booktitle }}</em>{% endcapture %}
       {% if entry.address %}
-        {% capture entrytype %}{{ entrytype }}<br>{{ entry.address }}{% endcapture %}  <!-- <br>实现换行 -->
+        {% capture entrytype %}{{ entrytype }}<br>{{ entry.address }}{% endcapture %}
+        <!-- <br>实现换行 -->
       {% endif %}
       {% if entry.date %}
-        {% capture entrytype %}{{ entrytype }}, {{ entry.date }}{% endcapture %}  <!-- 日期紧跟地址后 -->
+        {% capture entrytype %}{{ entrytype }}, {{ entry.date }}{% endcapture %}
+        <!-- 日期紧跟地址后 -->
       {% endif %}
     {%- elsif entry.type == 'book' -%}
       {% if entry.publisher %}
@@ -175,7 +181,8 @@
     {%- elsif entry.type == 'patent' -%}
       {%- capture entrytype -%}<em>{{entry.number}}</em> {%- endcapture -%}
       {% if entry.date %}
-        {% capture entrytype %}{{ entrytype }}, {{ entry.date }}{% endcapture %}  <!-- 日期紧跟地址后 -->
+        {% capture entrytype %}{{ entrytype }}, {{ entry.date }}{% endcapture %}
+        <!-- 日期紧跟地址后 -->
       {% endif %}
     {% elsif thesis contains entry.type %}
       {% capture entrytype %}<em>{{ entry.school }}</em>{% endcapture %}
@@ -204,13 +211,13 @@
       {{ entry.note | strip }}
     </div>
     {% if entry.additional_info %}
-      <div class="highlight">{{entry.additional_info}}</div>
+      <div class="highlight">{{ entry.additional_info }}</div>
     {% endif %}
     {%- if entry.bestpaper -%}
-      <div class="highlight">{{entry.bestpaper}}</div>
+      <div class="highlight">{{ entry.bestpaper }}</div>
     {%- endif -%}
     {%- if entry.fund -%}
-      <div class="highlight">{{entry.fund}}</div>
+      <div class="highlight">{{ entry.fund }}</div>
     {%- endif -%}
     {% if entry.tags %}
       {% assign tags = entry.tags | split: ',' | sort %}
@@ -218,12 +225,19 @@
         {% for tag in tags %}
           {% assign tag = tag | strip %}
           {% assign tag_style = null %}
-          {%- if site.data.paper-tags[tag] -%}
-            {% assign tag_style = "background-color: #" | append: site.data.paper-tags[tag].background-color | append: "; color: #" | append: site.data.paper-tags[tag].color | append: ";" %}
-            <span class="tag" 
-                style="{{ tag_style }}" 
-                data-tag="{{ tag }}"
-                onclick="toggleTag('{{ tag }}')">
+          {%- if site.data['paper-tags'][tag] -%}
+            {% assign tag_style = 'background-color: #'
+              | append: site.data['paper-tags'][tag]['background-color']
+              | append: '; color: #'
+              | append: site.data['paper-tags'][tag].color
+              | append: ';'
+            %}
+            <span
+              class="tag"
+              style="{{ tag_style }}"
+              data-tag="{{ tag }}"
+              onclick="toggleTag('{{ tag }}')"
+            >
               {{ tag }}
             </span>
           {% else %}
@@ -406,7 +420,7 @@
       <div class="bibtex hidden">
         {% highlight bibtex %}
         {{- entry.bibtex | hideCustomBibtex -}}
-        {% endhighlight %}
+      {% endhighlight %}
       </div>
     {% endif %}
 

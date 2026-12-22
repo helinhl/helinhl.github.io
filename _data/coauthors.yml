@@ -24,14 +24,14 @@
   - firstname: ["Xiaoyi", "X."]
     url: https://sirius-sxy.github.io/
 
-"wang": 
+"wang":
   - firstname: ["Zhiliang", "Z."]
     url: https://www.insc.tsinghua.edu.cn/info/1157/2853.htm
 
 "xu":
   - firstname: ["Mingwei", "M."]
     url: http://routing.netlab.edu.cn/tiki-index.php?page=Mingwei+Xu
-    
+
   - firstname: ["Ke", "K."]
     url: http://www.thucsnet.org/xuke.html
 
@@ -46,6 +46,3 @@
 "zhou":
   - firstname: ["Jiasheng", "J."]
     url: https://zhoujiashengzjs.github.io/
-
-
-

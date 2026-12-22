@@ -11,10 +11,7 @@ nav_order: 2
 
 <!-- Bibsearch Feature -->
 
-
 <!-- {% include bib_search.liquid %} -->
-
-
 
 [[Books](#books)] [[Conference papers](#conference-papers)] [[Journal & Magazine papers](#journal--magazine-papers)] [[Posters & Demos](#posters--demos)] [[Patents](#patents)]
 <br/>
@@ -162,6 +159,7 @@ function handleYearHeadings(container) {
 </script>
 
 #### Books
+
 <div class="publications">
 
 {% bibliography -f book %}
@@ -169,8 +167,8 @@ function handleYearHeadings(container) {
 </div>
 <br/>
 
-
 #### Conference papers
+
 <div class="publications">
 
 {% bibliography -f confs %}
@@ -178,8 +176,8 @@ function handleYearHeadings(container) {
 </div>
 <br/>
 
-
 #### Journal & Magazine papers
+
 <div class="publications">
 
 {% bibliography -f journal %}
@@ -187,8 +185,8 @@ function handleYearHeadings(container) {
 </div>
 <br/>
 
-
 #### Posters & Demos
+
 <div class="publications">
 
 {% bibliography -f poster %}
@@ -196,8 +194,8 @@ function handleYearHeadings(container) {
 </div>
 <br/>
 
-
 #### Patents
+
 <div class="publications">
 
 {% bibliography -f patent %}

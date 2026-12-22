@@ -8,7 +8,7 @@ profile:
   align: right
   image: helin.jpg
   image_circular: false # crops the image to make it circular
-  more_info: 
+  more_info:
     # <p>Tsinghua University</p>
     # <p>Haidian District</p>
     # <p>Beijing, 100084, China</p>
