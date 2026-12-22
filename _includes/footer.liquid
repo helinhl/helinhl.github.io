@@ -33,12 +33,11 @@
 
 
 
-
-{% if site.footer_fixed %}
-  <footer class="footer-section fixed-bottom">
-{% else %}
-  <footer class="footer-section sticky-bottom mt-5">
-{% endif %}
+{%- assign footer_class = "footer-section sticky-bottom mt-5" -%}
+{%- if site.footer_fixed -%}
+  {%- assign footer_class = "footer-section fixed-bottom" -%}
+{%- endif -%}
+<footer class="{{ footer_class }}" role="contentinfo">
 
 <style>
   #clustrmaps-container {
